@@ -129,7 +129,16 @@ impl Function {
     }
 
     pub fn docstring(&self) -> Option<String> {
-        self.docstring.clone()
+        let base = self.docstring.as_deref().unwrap_or_default();
+        let newline = if !base.is_empty() { "\n" } else { "" };
+
+        let mut module_parts = self.module_path.split("::");
+        let crate_name = module_parts.next().unwrap();
+        let module: String = module_parts.flat_map(|part| ["/", part]).collect();
+
+        let name = self.name();
+        let docstring = format!("{base}{newline}<!-- binding_to(rust, method, S_rs_{crate_name}/lib{module}/{name}().) -->");
+        Some(docstring)
     }
 
     pub fn checksum_from_metadata(meta: uniffi_meta::FnMetadata) -> u16 {
