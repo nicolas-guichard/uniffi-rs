@@ -96,8 +96,8 @@ impl Record {
         &self.methods
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn iter_types(&self) -> TypeIterator<'_> {
@@ -208,8 +208,8 @@ impl Field {
         self.default.as_ref()
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn iter_types(&self) -> TypeIterator<'_> {

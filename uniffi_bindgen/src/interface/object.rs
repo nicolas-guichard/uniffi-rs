@@ -211,8 +211,8 @@ impl Object {
             .unwrap_or_else(|| panic!("No ffi_init_callback set for {}", self.name))
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn iter_ffi_function_definitions(&self) -> impl Iterator<Item = &FfiFunction> {
@@ -433,8 +433,8 @@ impl Constructor {
         self.throws.as_ref()
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn is_primary_constructor(&self) -> bool {
@@ -585,8 +585,8 @@ impl Method {
         self.throws.as_ref()
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn takes_self_by_arc(&self) -> bool {
@@ -748,7 +748,7 @@ impl Callable for Constructor {
         self.throws_type()
     }
 
-    fn docstring(&self) -> Option<&str> {
+    fn docstring(&self) -> Option<String> {
         self.docstring()
     }
 
@@ -774,7 +774,7 @@ impl Callable for Method {
         self.throws_type()
     }
 
-    fn docstring(&self) -> Option<&str> {
+    fn docstring(&self) -> Option<String> {
         self.docstring()
     }
 

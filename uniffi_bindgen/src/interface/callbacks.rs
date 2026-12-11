@@ -109,8 +109,8 @@ impl CallbackInterface {
         Box::new(self.methods.iter().flat_map(Method::iter_types))
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn has_async_method(&self) -> bool {

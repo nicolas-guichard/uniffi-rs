@@ -190,8 +190,8 @@ impl ComponentInterface {
         &self.types.namespace.name
     }
 
-    pub fn namespace_docstring(&self) -> Option<&str> {
-        self.types.namespace_docstring.as_deref()
+    pub fn namespace_docstring(&self) -> Option<String> {
+        self.types.namespace_docstring.clone()
     }
 
     /// The crate this interfaces lives in.
@@ -1922,7 +1922,7 @@ new definition: Enum {
         })
         .unwrap();
         assert_eq!(
-            ci.get_custom_type_definition("Guid").unwrap().docstring(),
+            ci.get_custom_type_definition("Guid").unwrap().docstring().as_deref(),
             Some("A globally unique identifier.")
         );
     }

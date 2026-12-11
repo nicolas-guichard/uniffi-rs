@@ -282,8 +282,8 @@ impl Enum {
         )
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn contains_variant_fields(&self) -> bool {
@@ -397,8 +397,8 @@ impl Variant {
         self.fields.iter().any(|f| f.name.is_empty())
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn iter_types(&self) -> TypeIterator<'_> {

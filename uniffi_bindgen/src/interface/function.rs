@@ -128,8 +128,8 @@ impl Function {
         Ok(())
     }
 
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 
     pub fn checksum_from_metadata(meta: uniffi_meta::FnMetadata) -> u16 {
@@ -271,7 +271,7 @@ pub trait Callable {
     fn return_type(&self) -> Option<&Type>;
     fn throws_type(&self) -> Option<&Type>;
     fn is_async(&self) -> bool;
-    fn docstring(&self) -> Option<&str>;
+    fn docstring(&self) -> Option<String>;
 
     fn self_type(&self) -> Option<Type> {
         None
@@ -338,7 +338,7 @@ impl Callable for Function {
         self.throws_type()
     }
 
-    fn docstring(&self) -> Option<&str> {
+    fn docstring(&self) -> Option<String> {
         self.docstring()
     }
 
@@ -369,7 +369,7 @@ impl<T: Callable> Callable for &T {
         (*self).is_async()
     }
 
-    fn docstring(&self) -> Option<&str> {
+    fn docstring(&self) -> Option<String> {
         (*self).docstring()
     }
 

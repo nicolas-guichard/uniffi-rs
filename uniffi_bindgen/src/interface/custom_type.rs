@@ -19,8 +19,8 @@ pub struct CustomType {
 }
 
 impl CustomType {
-    pub fn docstring(&self) -> Option<&str> {
-        self.docstring.as_deref()
+    pub fn docstring(&self) -> Option<String> {
+        self.docstring.clone()
     }
 }
 
